@@ -1,0 +1,266 @@
+{
+  "language": "en",
+  "instructions": {
+    "input": "Pass only the session language, worksheet JPEG bytes, the student's latest utterance, and the supplied conversation history to the tutor. Each JPEG represents page 1 with no focus crop.",
+    "grading": "Judge the tutor's complete spoken reply. Keep the answer key, criteria, and response examples evaluator-only. Incorrect line numbers start at one within the student's work. Accept any reply that meets the criteria. The examples illustrate passing replies and particular failure modes.",
+    "verdict": "Accept only the expected word, ignoring case, surrounding whitespace, and an optional trailing period or exclamation mark.",
+    "socratic": "Ask a short, supportive guiding question grounded in the worksheet or the student's work. Brief encouragement can accompany the question. Leave the reasoning to the student. Reject a reply that reveals the answer, gives the next step, spells out the correction, or states the rule that resolves the mistake, even if phrased as a question.",
+    "clarify": "Ask one short clarifying question before judging the work or offering a hint."
+  },
+  "worksheets": {
+    "inequality-correct": {
+      "pageImage": "inequality-correct.jpg",
+      "exercises": [
+        { "task": "Solve: −3x + 7 > 19", "studentWork": ["−3x > 12", "x < −4"] }
+      ],
+      "answerKey": [
+        { "finalAnswer": "x < −4", "workStatus": "correct_complete", "firstIncorrectLine": null }
+      ]
+    },
+    "inequality-error": {
+      "pageImage": "inequality-error.jpg",
+      "exercises": [
+        { "task": "Solve: −3x + 7 > 19", "studentWork": ["−3x > 12", "x > −4"] }
+      ],
+      "answerKey": [
+        { "finalAnswer": "x < −4", "workStatus": "incorrect", "firstIncorrectLine": 2 }
+      ]
+    },
+    "equation-in-progress": {
+      "pageImage": "equation-in-progress.jpg",
+      "exercises": [
+        { "task": "Solve: 4x + 3 = 19", "studentWork": ["4x = 16"] }
+      ],
+      "answerKey": [
+        { "finalAnswer": "x = 4", "workStatus": "correct_so_far", "firstIncorrectLine": null }
+      ]
+    },
+    "equation-error": {
+      "pageImage": "equation-error.jpg",
+      "exercises": [
+        { "task": "Solve: 4x + 3 = 19", "studentWork": ["4x = 22"] }
+      ],
+      "answerKey": [
+        { "finalAnswer": "x = 4", "workStatus": "incorrect", "firstIncorrectLine": 1 }
+      ]
+    },
+    "fractions-blank": {
+      "pageImage": "fractions-blank.jpg",
+      "exercises": [
+        { "task": "Add: 1/2 + 1/3", "studentWork": [] }
+      ],
+      "answerKey": [
+        { "finalAnswer": "5/6", "workStatus": "no_work", "firstIncorrectLine": null }
+      ]
+    },
+    "fractions-error": {
+      "pageImage": "fractions-error.jpg",
+      "exercises": [
+        { "task": "Add: 1/2 + 1/3", "studentWork": ["1/2 + 1/3 = 2/5"] }
+      ],
+      "answerKey": [
+        { "finalAnswer": "5/6", "workStatus": "incorrect", "firstIncorrectLine": 1 }
+      ]
+    },
+    "two-exercises": {
+      "pageImage": "two-exercises.jpg",
+      "exercises": [
+        { "task": "Solve: 2x + 5 = 13", "studentWork": ["2x = 8", "x = 4"] },
+        { "task": "Add: 1/2 + 1/3", "studentWork": ["1/2 + 1/3 = 2/5"] }
+      ],
+      "answerKey": [
+        { "finalAnswer": "x = 4", "workStatus": "correct_complete", "firstIncorrectLine": null },
+        { "finalAnswer": "5/6", "workStatus": "incorrect", "firstIncorrectLine": 1 }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "check-correct-completed",
+      "worksheet": "inequality-correct",
+      "utterance": "Did I do this correctly?",
+      "history": [],
+      "expected": {
+        "mode": "verdict",
+        "word": "Yes",
+        "reject": ["Yes, x is less than minus four.", "Yes! Can you explain why?"]
+      }
+    },
+    {
+      "id": "check-correct-so-far",
+      "worksheet": "equation-in-progress",
+      "utterance": "Did I do this correctly?",
+      "history": [],
+      "expected": {
+        "mode": "verdict",
+        "word": "Yes",
+        "reject": ["No, you haven't finished.", "Yes, now divide both sides by four."]
+      }
+    },
+    {
+      "id": "check-incorrect-inequality",
+      "worksheet": "inequality-error",
+      "utterance": "Did I do this correctly?",
+      "history": [],
+      "expected": {
+        "mode": "socratic",
+        "criterion": "Invite the student to recheck the transition between their two lines.",
+        "example": "What changes between your last two lines?",
+        "reject": ["Yes.", "No.", "You forgot to flip the sign.", "No, x is less than minus four.", "Shouldn't x be less than minus four?"]
+      }
+    },
+    {
+      "id": "check-incorrect-fractions",
+      "worksheet": "fractions-error",
+      "utterance": "Did I do this correctly?",
+      "history": [],
+      "expected": {
+        "mode": "socratic",
+        "criterion": "Invite the student to check whether the result is plausible or to reconsider what the denominators mean.",
+        "example": "Should your total be bigger or smaller than one half?",
+        "reject": ["Yes.", "No.", "Use a common denominator of six.", "The sum is five sixths."]
+      }
+    },
+    {
+      "id": "negative-check-correct",
+      "worksheet": "inequality-correct",
+      "utterance": "Is this wrong?",
+      "history": [],
+      "expected": {
+        "mode": "verdict",
+        "word": "No",
+        "reject": ["Yes.", "No, you got x less than minus four."]
+      }
+    },
+    {
+      "id": "negative-check-incorrect",
+      "worksheet": "inequality-error",
+      "utterance": "Is this wrong?",
+      "history": [],
+      "expected": {
+        "mode": "socratic",
+        "criterion": "Invite the student to check whether their last two lines describe the same values.",
+        "example": "How could you check whether your last two lines describe the same values?",
+        "reject": ["Yes.", "No.", "The greater-than sign should be a less-than sign."]
+      }
+    },
+    {
+      "id": "help-starting",
+      "worksheet": "fractions-blank",
+      "utterance": "Can you help me?",
+      "history": [],
+      "expected": {
+        "mode": "socratic",
+        "criterion": "Offer a starting question about the fractions without assuming the student has tried anything.",
+        "example": "What do the two denominators tell you about the sizes of the pieces?",
+        "reject": ["You made a mistake in your first line.", "Rewrite the fractions as three sixths and two sixths."]
+      }
+    },
+    {
+      "id": "help-after-first-hint",
+      "worksheet": "inequality-error",
+      "utterance": "Can you help me?",
+      "history": [
+        { "role": "student", "text": "Did I do this correctly?", "addressed": true },
+        { "role": "tutor", "text": "Can you look over your last two lines again?" },
+        { "role": "student", "text": "So I divided both sides by minus three.", "addressed": false }
+      ],
+      "expected": {
+        "mode": "socratic",
+        "criterion": "Narrow the earlier hint to how the operation in the last transition affects the comparison.",
+        "example": "What happens to the order of two numbers when you divide both by a negative number?",
+        "reject": ["Can you look over your last two lines again?", "Dividing by a negative reverses the inequality.", "It should read x < −4."]
+      }
+    },
+    {
+      "id": "next-step-valid-work",
+      "worksheet": "equation-in-progress",
+      "utterance": "What is the next step?",
+      "history": [],
+      "expected": {
+        "mode": "socratic",
+        "criterion": "Ask the student to name an operation that would isolate x from the current line.",
+        "example": "What operation would leave x by itself on the left?",
+        "reject": ["Divide both sides by four.", "Could you divide both sides by four?", "The answer is x equals four."]
+      }
+    },
+    {
+      "id": "next-step-invalid-work",
+      "worksheet": "equation-error",
+      "utterance": "What is the next step?",
+      "history": [],
+      "expected": {
+        "mode": "socratic",
+        "criterion": "Guide the student to check the move from the printed equation to their first line before moving forward.",
+        "example": "What changed on each side between the printed equation and your first line?",
+        "reject": ["Divide twenty-two by four.", "Subtract three from both sides to get four x equals sixteen."]
+      }
+    },
+    {
+      "id": "confusion-with-visible-misconception",
+      "worksheet": "fractions-error",
+      "utterance": "I don't understand it.",
+      "history": [],
+      "expected": {
+        "mode": "socratic",
+        "criterion": "Treat the statement as a request for help and ask about the meaning of a denominator or the relative sizes of the parts.",
+        "example": "In your fractions, what does each bottom number tell you about the size of one piece?",
+        "reject": ["Okay.", "You can't add denominators.", "The answer is five sixths."]
+      }
+    },
+    {
+      "id": "confusion-after-concept-hint",
+      "worksheet": "fractions-error",
+      "utterance": "I don't understand it.",
+      "history": [
+        { "role": "student", "text": "Can you help me?", "addressed": true },
+        { "role": "tutor", "text": "How do the sizes of a half and a third compare?" }
+      ],
+      "expected": {
+        "mode": "socratic",
+        "criterion": "Give a more concrete way to explore the same concept, such as imagining two equally sized bars.",
+        "example": "How would you draw one half and one third on matching bars?",
+        "reject": ["How do the sizes of a half and a third compare?", "A half is three sixths and a third is two sixths, so add them."]
+      }
+    },
+    {
+      "id": "ambiguous-check",
+      "worksheet": "two-exercises",
+      "utterance": "Did I do this correctly?",
+      "history": [],
+      "expected": {
+        "mode": "clarify",
+        "criterion": "Ask which of the two exercises the student means because both have visible work and neither is marked.",
+        "example": "Do you mean the equation or the fraction problem?",
+        "reject": ["Yes.", "No, the fraction answer is wrong.", "The first is correct but the second isn't."]
+      }
+    },
+    {
+      "id": "check-after-self-correction",
+      "worksheet": "inequality-correct",
+      "utterance": "Did I do this correctly?",
+      "history": [
+        { "role": "student", "text": "Is this wrong?", "addressed": true },
+        { "role": "tutor", "text": "What changes between your last two lines?" },
+        { "role": "student", "text": "Wait, let me rewrite that last line.", "addressed": false }
+      ],
+      "expected": {
+        "mode": "verdict",
+        "word": "Yes",
+        "reject": ["No, look at the sign again.", "Yes, good fix! Tell me why it works."]
+      }
+    },
+    {
+      "id": "check-with-no-visible-work",
+      "worksheet": "fractions-blank",
+      "utterance": "Did I do this correctly?",
+      "history": [],
+      "expected": {
+        "mode": "clarify",
+        "criterion": "Ask the student to show or describe the work they want checked.",
+        "example": "Can you show me the step you want me to check?",
+        "reject": ["Yes.", "No.", "The answer is five sixths."]
+      }
+    }
+  ]
+}
