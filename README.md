@@ -261,3 +261,8 @@ docs/        brainstorm, benchmark, sponsor challenge briefs, lecture material (
 No code comments (see [AGENTS.md](AGENTS.md)): they go stale too fast. Explanations belong in this README or `docs/`.
 
 > ⚠️ Never commit API keys or AWS credentials. Use `.env` (git-ignored).
+
+## License
+This repository is the state of LearnAssist at the end of HackaTUM 2026. It is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): you may read, run, change and share it for any noncommercial purpose, such as learning, research, teaching or personal use. Commercial use needs written permission from Emanuel Medina ([emanuel.medina@tum.de](mailto:emanuel.medina@tum.de)) and Tobias Eppacher ([tobias.eppacher@tum.de](mailto:tobias.eppacher@tum.de)).
+
+The handwriting font `bench/corpus/fonts/Caveat.ttf` is not covered by that license; it stays under the SIL Open Font License ([bench/corpus/fonts/OFL.txt](bench/corpus/fonts/OFL.txt)).
