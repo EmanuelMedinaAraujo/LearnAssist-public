@@ -4,6 +4,8 @@
 
 Built at **HackaTUM 2026** for the Reply AI on Campus and IMC Tech for Good tracks.
 
+> **This is a snapshot from the end of HackaTUM 2026.** LearnAssist is still being developed in a private repository. This snapshot does not get the newer features and fixes.
+
 ## Idea
 Asking an AI for homework help today means stopping, writing a prompt, pasting it into a chatbot, and getting the full solution back. LearnAssist removes the prompt and the spoiler:
 
