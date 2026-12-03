@@ -148,7 +148,7 @@ The remaining misses still reveal nothing; the judge wanted a different angle ("
 
 ## Long handwritten tasks: Jev length check and Sonnet 5.5 at medium (2026-11-28)
 
-The optional "stronger tutor" setting (see the README). All pages are synthetic: a handwriting font on A4, written and labelled by one person, in `tests/fixtures/long` (plus four pages from `tests/fixtures/socratic`). Real handwriting is messier, so treat these numbers as a smoke test, not an accuracy estimate.
+The optional "stronger tutor" setting (see [setup.md](setup.md#long-tasks-stronger-tutor-setting)). All pages are synthetic: a handwriting font on A4, written and labelled by one person, in `tests/fixtures/long` (plus four pages from `tests/fixtures/socratic`). Real handwriting is messier, so treat these numbers as a smoke test, not an accuracy estimate.
 
 ### Jev length check
 
